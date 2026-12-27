@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Updated the shared contract vectors to core commit `5015785`; unsupported resend,
+  append-only, input-scope and sharing cases are reported as pending.
+
 - **Exploring from a REPL.** `ikigai.explore`: connect to a kernel in one call; `source`,
   `sink`, `delete!`, `exists?`, `meta` (Turtle, text, JSON, or JSON-LD the kernel
   transrepts to, parsed), `catalog`, `describe`, `args`, `cached?` and `trace` on one

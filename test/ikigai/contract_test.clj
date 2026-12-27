@@ -7,7 +7,8 @@
   A contract digest needs BLAKE3, which only the JVM has here
   (`ikigai.contract`'s docstring says why): under babashka the digest cases are
   reported as skipped with that reason, and the refusal itself is asserted."
-  (:require [clojure.test :refer [deftest is testing]]
+  (:require [clojure.set :as set]
+            [clojure.test :refer [deftest is testing]]
             [ikigai.check :as check]
             [ikigai.contract :as contract]
             [ikigai.pending :as pending]
@@ -18,6 +19,25 @@
 (def ^:private file "contract_vectors.json")
 (def ^:private contracts (vectors/rows file "contracts"))
 (def ^:private by-name (into {} (map (juxt #(get % "name") identity)) contracts))
+
+(def ^:private pending-groups
+  {"resend" #{"resend/safe" "resend/keyed" "resend/keyed-by-another-input"
+              "resend/keyed-after-failures-and-flag" "resend/unsafe-delete"}
+   "append-only" #{"append-only-source"}
+   "sharing" #{"sharing/undeclared" "sharing/scope-set"
+               "sharing/scope-set on a Sink has no effect (same digest as sharing/sink-undeclared)"
+               "sharing/sink-undeclared"}})
+(def ^:private pending-names (apply set/union (vals pending-groups)))
+(def ^:private active-contracts (remove #(contains? pending-names (get % "name")) contracts))
+
+(deftest unsupported-contract-features-are-pending
+  (doseq [[feature names] pending-groups]
+    (let [probe-name (case feature "resend" "resend/safe"
+                           "append-only" "append-only-source" "sharing" "sharing/scope-set")
+          {:strs [id action contract]} (get by-name probe-name)]
+      (pending/unsupported-cases! file "contracts" contracts names feature
+                                  #(= contract (contract/contract-iri id action))
+                                  (contract/digest-available?)))))
 
 (defn- verb [s] (some-> s wire/parse-verb))
 
@@ -35,14 +55,14 @@
 
 (deftest every-contract-iri-is-cores
   (if-not (contract/digest-available?)
-    (do (pending/skip! "contract_vectors.json contracts" (count contracts) contract/no-blake3-message)
+    (do (pending/skip! "contract_vectors.json contracts" (count active-contracts) contract/no-blake3-message)
         (is (= :no-blake3 (:ikigai.contract/error
                            (thrown-data #(contract/contract-iri "x" {"verb" "Source"}))))))
     (do
       (is (= "af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
              (->hex (contract/blake3 (byte-array 0))))
           "the BLAKE3 test vector for the empty input")
-      (doseq [{:strs [name id action] :as row} contracts]
+      (doseq [{:strs [name id action] :as row} active-contracts]
         (testing name
           (let [iri (contract/contract-iri id action)]
             (is (= (get row "contract") iri))
