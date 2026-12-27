@@ -5,7 +5,7 @@ the fullest sibling and ikigai-deno (`src/`, `tests/`) the second opinion; where
 is named, it is the normative source and every face follows it.
 
 Every run of `bb test` or `clojure -X:test` ends with two counts: the vector cases still
-waiting on a stub (zero now), and the cases skipped on this runtime, each with its reason.
+waiting on an implementation, and the cases skipped on this runtime, each with its reason.
 
 ## Done
 
@@ -24,6 +24,13 @@ version ikigai-python and ikigai-deno pin) and runs it again with `:require-inte
 so a missing binary fails rather than skips.
 
 ## Left
+
+### Contract features, in implementation order
+
+- **Resend:** include resend declarations in contract digests and served descriptions.
+- **Append-only:** include Source append-only declarations in digests and served descriptions.
+- **Input scopes:** include input capability scopes in digests and served descriptions.
+- **Sharing:** include Source scope-set sharing in contract digests.
 
 ### On babashka: contract digests
 

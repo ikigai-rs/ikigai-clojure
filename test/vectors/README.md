@@ -8,8 +8,8 @@ byte for byte, and ikigai-devtools' vector-drift compares the copies across the 
 
 | File | Source | At commit |
 |---|---|---|
-| `contract_vectors.json` | ikigai-core `crates/ikigai-vocab/tests/vectors/contract_vectors.json` | [`d232fd7`](https://github.com/ikigai-rs/ikigai-core/commit/d232fd7f21af66de41e40a24dddf0f494b55b18b) |
-| `contract_cases.json` | ikigai-core `crates/ikigai-vocab/tests/vectors/contract_cases.json` | [`d232fd7`](https://github.com/ikigai-rs/ikigai-core/commit/d232fd7f21af66de41e40a24dddf0f494b55b18b) |
+| `contract_vectors.json` | ikigai-core `crates/ikigai-vocab/tests/vectors/contract_vectors.json` | [`5015785`](https://github.com/ikigai-rs/ikigai-core/commit/50157850b973663ac57f3a8b061ba3667a9bae2d) |
+| `contract_cases.json` | ikigai-core `crates/ikigai-vocab/tests/vectors/contract_cases.json` | [`5015785`](https://github.com/ikigai-rs/ikigai-core/commit/50157850b973663ac57f3a8b061ba3667a9bae2d) |
 | `capability_vectors.json` | ikigai-core `crates/ikigai-vocab/tests/vectors/capability_vectors.json` | [`d232fd7`](https://github.com/ikigai-rs/ikigai-core/commit/d232fd7f21af66de41e40a24dddf0f494b55b18b) |
 | `validation_vectors.json` | ikigai-core `crates/ikigai-vocab/tests/vectors/validation_vectors.json` | [`d232fd7`](https://github.com/ikigai-rs/ikigai-core/commit/d232fd7f21af66de41e40a24dddf0f494b55b18b) |
 | `failure_class_vectors.json` | ikigai-core `crates/ikigai-vocab/tests/vectors/failure_class_vectors.json` | [`d232fd7`](https://github.com/ikigai-rs/ikigai-core/commit/d232fd7f21af66de41e40a24dddf0f494b55b18b) |

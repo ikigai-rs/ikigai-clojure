@@ -19,11 +19,11 @@
 (defn- print-pending [verbose]
   (let [cases (pending/reported-cases)]
     (println)
-    (println (str "Pending: " (count cases) " vector cases wait on a stub."))
-    (doseq [[[vector-file section] group] (sort-by key (group-by (juxt :vector :section) cases))]
+    (println (str "Pending: " (count cases) " vector cases wait on an implementation."))
+    (doseq [[[vector-file section fns] group] (sort-by key (group-by (juxt :vector :section :fns) cases))]
       (println (format "  %-28s %-16s %4d  %s"
                        vector-file section (count group)
-                       (pr-str (:fns (first group)))))
+                       (pr-str fns)))
       (when verbose
         (doseq [c group]
           (println (str "      " (:case c)))))))

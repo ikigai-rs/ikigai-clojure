@@ -1,16 +1,15 @@
 (ns ikigai.pending
   "Pending vector cases: the face's progress bar.
 
-  A vector case is PENDING while the function that must satisfy it still
-  throws the scaffold's `not implemented yet` (see `ikigai.scaffold`). Each
+  A vector case is PENDING while a required function is a stub or a feature
+  is unsupported. Each
   pending case is reported to `clojure.test` as one `:pending` event naming
   the case and the function, and counted under `:pending`; it is never
   counted as a pass.
 
-  A pending test still asserts something: that each function it names exists
-  and is still a stub. So the moment a function is implemented, its pending
-  test FAILS, saying to replace those cases with real assertions. A pending
-  case can never quietly outlive the stub it waits on."
+  Stub cases assert that their functions remain stubs. Unsupported feature
+  cases probe for the missing behavior when the runtime supports the probe.
+  When a probe passes, the test fails and asks for real assertions."
   (:require [clojure.test :as t]
             [ikigai.scaffold :as scaffold]))
 
@@ -89,3 +88,17 @@
                       :section section
                       :case (case-name section i row)
                       :fns fn-syms})))))
+
+(defn unsupported-cases!
+  "Report named rows as pending until their feature probe succeeds. The probe runs
+  only when available on this runtime; it must fail while the cases are pending."
+  [vector-file section rows names feature probe available?]
+  (let [selected (filter #(contains? names (get % "name")) rows)]
+    (t/is (= names (set (map #(get % "name") selected)))
+          (str "Missing pending " section " cases in " vector-file))
+    (when available?
+      (t/is (not (try (probe) (catch Exception _ false)))
+            (str feature " now passes: replace its pending cases with assertions")))
+    (doseq [row selected]
+      (t/do-report {:type :pending :vector vector-file :section section
+                    :case (get row "name") :fns [feature]}))))
